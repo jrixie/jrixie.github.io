@@ -55,6 +55,20 @@ a{color:var(--link)}a:hover{color:var(--hi)}:focus-visible{outline:2px solid var
 @media (prefers-reduced-motion:reduce){.layer{transition:none}}
 
 .doc{max-width:1120px}.doc>p,.doc>ul,.doc>h2,.doc>section,.doc>.stats{max-width:70ch}
+
+/* Type scale (1.25 ratio): 13 / 14 / 16 / 20 / 25 / 32 / 40 */
+:root{--t-xs:.8125rem;--t-sm:.875rem;--t-base:1rem;--t-md:1.25rem;--t-lg:1.5625rem;--t-xl:2rem;--t-2xl:2.5rem}
+body{font-size:var(--t-base);line-height:1.6}
+.doc h1{font-size:var(--t-2xl);line-height:1.1}
+.doc h2.fh,.stats b{font-size:var(--t-xl);line-height:1.1}
+.doc h2{font-size:var(--t-md);line-height:1.3}
+.doc .lede{font-size:var(--t-md);line-height:1.5}
+.doc .sub{font-size:var(--t-base)}
+.tree .root{font-size:var(--t-md)}
+.tree{font-size:var(--t-sm)}
+.stats span,.stack-fig figcaption{font-size:var(--t-sm)}
+.tree .path,.tabbar,.doc .fname,.key{font-size:var(--t-xs)}
+@media(max-width:760px){.doc h1{font-size:var(--t-xl)}.doc h2.fh,.stats b{font-size:var(--t-lg)}}
 </style></head><body><div class="app"><nav class="tree" aria-label="Files"><div class="root">Jay Rixie</div><div class="path">~/jrixie</div><div id="tree"></div></nav>
 <noscript><p style="padding:2rem;max-width:60ch">Jay Rixie, Operating Systems Engineer. This site needs JavaScript. Email <a href="mailto:jayrixie@gmail.com">jayrixie@gmail.com</a> or see <a href="https://www.linkedin.com/in/jrixie/">LinkedIn</a>.</p></noscript><main class="pane"><div class="tabbar" id="crumb"></div><article class="doc" id="doc" tabindex="-1"></article></main></div>
 <script>
