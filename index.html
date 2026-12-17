@@ -47,14 +47,14 @@ a{color:var(--link)}a:hover{color:var(--hi)}:focus-visible{outline:2px solid var
 .layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8px;padding:12px;border:1.5px solid var(--fg);border-radius:4px;background:rgba(22,32,46,.88);--gap:100px;transform:translateZ(calc(var(--i)*var(--gap)));transition:transform 2400ms cubic-bezier(.25,.8,.25,1)}
 .layer.merged{background:rgba(35,48,66,.95);border-width:2px}
 .tile{border-radius:2px}.tile.on{background:var(--link)}.tile.cow{background:var(--hi)}.tile.whiteout{border:1.5px dashed var(--hi)}
-.stack.collapsed .layer{transform:translateZ(calc(2*var(--gap)))}
+.stack.collapsed .layer{transform:translateZ(var(--gap))}
 .key{list-style:none;margin:.25rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;font-size:.85rem;color:var(--dim)}.key b{color:var(--fg);font-weight:650}
 .stack-fig figcaption{font-size:.9rem;color:var(--dim);max-width:52ch;margin-top:.5rem}
 .stack-fig figcaption i{display:inline-block;width:.7em;height:.7em;vertical-align:-.05em;border-radius:1px;background:var(--hi)}
 @media(max-width:520px){.stage{height:320px}.stack{width:200px;height:150px}.layer{gap:5px;padding:8px;--gap:70px}}
 @media (prefers-reduced-motion:reduce){.layer{transition:none}}
 
-.doc{max-width:1120px}.doc>p,.doc>ul,.doc>h2,.doc>section,.doc>.stats{max-width:70ch}
+.doc{max-width:1120px}.doc>p,.doc>ul,.doc>h2,.doc>.stats{max-width:70ch}
 
 /* Type scale (1.25 ratio): 13 / 14 / 16 / 20 / 25 / 32 / 40 */
 :root{--t-xs:.8125rem;--t-sm:.875rem;--t-base:1rem;--t-md:1.25rem;--t-lg:1.5625rem;--t-xl:2rem;--t-2xl:2.5rem}
@@ -69,11 +69,49 @@ body{font-size:var(--t-base);line-height:1.6}
 .stats span,.stack-fig figcaption{font-size:var(--t-sm)}
 .tree .path,.tabbar,.doc .fname,.key{font-size:var(--t-xs)}
 @media(max-width:760px){.doc h1{font-size:var(--t-xl)}.doc h2.fh,.stats b{font-size:var(--t-lg)}}
+
+/* Right-hand graphics column */
+.doc{max-width:1180px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 3rem;margin-top:.5rem}
+.split .txt>:first-child{margin-top:0}.split .txt p,.split .txt ul{max-width:62ch}
+.split .gfx img{margin-top:0}.split .gfx figure{margin:0}
+.split .gfx img.portrait{width:180px;height:180px}
+.doc img.banner{width:100%;height:clamp(220px,32vw,420px);max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 42%}
+@media(min-width:1180px){.split{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:start}.split .gfx{position:sticky;top:3.5rem}}
+.split .gfx .stage{height:420px}.split .gfx .stack{top:58%}
+/* virtio-fs animation */
+.vfs svg{width:100%;height:auto;display:block}
+.vfs .box{fill:#1B2637;stroke:var(--fg);stroke-width:1.5}.vfs .km{stroke:var(--hi)}
+.vfs .lbl{fill:var(--fg);font:600 14px Archivo,system-ui,sans-serif}.vfs .hd{fill:var(--hi);font:600 13px Archivo,system-ui,sans-serif}.vfs .sm{fill:var(--dim);font:400 12px Archivo,system-ui,sans-serif}
+.vfs .bound{stroke:var(--dim);stroke-dasharray:5 5}
+.vfs .slot{fill:none;stroke:var(--rule);stroke-width:1.5}.vfs .slot.on{stroke:var(--fg)}
+.vfs .rail{stroke:var(--rule);stroke-width:1.5}
+.vfs .pk{transition:none}.vfs .req{fill:var(--link)}.vfs .rep{fill:var(--hi)}
+.vfs .flash{transition:fill .25s}.vfs .flash.hit{fill:#243A52}
+
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:.75rem}
+.seg button{all:unset;cursor:pointer;padding:.45rem .8rem;font-size:var(--t-sm);color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--hi)}.seg button:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+.vfs .band{fill:none;stroke:var(--rule);stroke-dasharray:2 4}
+.vfs .off{opacity:.18}.vfs .dpath{fill:none;stroke:var(--dim);stroke-width:1.5}.vfs .dpath.now{stroke:var(--hi)}.vfs .dpath.hide{display:none}.vfs .dpath.old{stroke:var(--dim);stroke-dasharray:4 5;opacity:.7}.vfs .arrowhead.now{fill:var(--hi)}.vfs .arrowhead.old{fill:var(--dim);opacity:.7}.vfs .xmark{stroke:#E5735A;stroke-width:2.2;stroke-linecap:round}.vfs .box.old{stroke:var(--dim);stroke-dasharray:4 4;opacity:.55}.vfs .arrowhead{fill:var(--dim)}.vfs .box{fill:#1B2637}.vfs .lane{fill:none;stroke:var(--hi);stroke-width:1.5;stroke-dasharray:3 5}.vfs .kb.hot{stroke:var(--hi);stroke-dasharray:none;stroke-width:2}
+.stack.live .layer{transition-duration:1100ms}
+.stage{cursor:pointer;outline:none}.stage:focus-visible{outline:2px solid var(--hi);outline-offset:4px;border-radius:4px}
+.hint{margin:.25rem 0 .5rem;font-size:var(--t-xs);color:var(--hi)}
+
+/* Balance */
+.doc{max-width:1320px;margin:0 auto}
+.files{display:grid;grid-template-columns:minmax(0,1fr);column-gap:3.5rem}
+@media(min-width:1180px){.files{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.files>section.file:not(.plain){grid-column:1/-1}}
+.files>section.file{max-width:none}
+.split.readme{margin-top:0;align-items:center}.split.readme .gfx img.banner{height:clamp(260px,30vw,460px)}
+.split.readme .txt h1{margin-top:0}
+@media(min-width:1180px){.split.readme{grid-template-columns:minmax(0,1fr) minmax(0,520px)}}
+@media(max-width:1179px){.split.readme .gfx{order:-1}}
 </style></head><body><div class="app"><nav class="tree" aria-label="Files"><div class="root">Jay Rixie</div><div class="path">~/jrixie</div><div id="tree"></div></nav>
 <noscript><p style="padding:2rem;max-width:60ch">Jay Rixie, Operating Systems Engineer. This site needs JavaScript. Email <a href="mailto:jayrixie@gmail.com">jayrixie@gmail.com</a> or see <a href="https://www.linkedin.com/in/jrixie/">LinkedIn</a>.</p></noscript><main class="pane"><div class="tabbar" id="crumb"></div><article class="doc" id="doc" tabindex="-1"></article></main></div>
 <script>
 {
-const FILES={"README.md": "<img class=\"banner\" src=\"images/kyoto.jpg\" width=\"1600\" height=\"900\" alt=\"Jay smiling in a Japanese garden in autumn, with red maples and a still pond behind him\"><h1>Jay Rixie</h1><p class=\"sub\">Operating Systems Engineer</p><p class=\"lede\">I build filesystem virtualization drivers that support Windows Client, Server and WSL.</p><p>Senior Software Engineer on Microsoft’s Filesystem Virtualization team in Seattle, working on minifilters and the parts of the I/O path where speed and correctness both matter.</p><p class=\"dim\">C/C++, Python, PowerShell, Java and SQL. Most days: the Windows kernel, driver development, concurrency and kernel debugging.</p><p><a class=\"btn\" href=\"https://www.linkedin.com/in/jrixie/\">See my LinkedIn</a> <a class=\"btn ghost\" href=\"mailto:jayrixie@gmail.com\">Email me</a></p><p class=\"dim\">jayrixie@gmail.com</p>", "work/virtio-fs.md": "<h1>virtio-fs for WSL</h1><p class=\"sub\">Microsoft, Windows kernel</p><p class=\"lede\">A Windows-kernel virtio-fs backend integrated with the Windows Subsystem for Linux, giving Linux guests fast access to Windows files and supporting agentic workloads.</p><ul><li>Built with AI-assisted workflows for design, implementation and validation.</li></ul>", "work/unionfs.md": "<h1>UnionFS</h1><p class=\"sub\">Microsoft, filesystem minifilter</p><p class=\"lede\">A layered, copy-on-write filesystem minifilter for Windows containers.</p><figure class=\"stack-fig\"><div class=\"stage\" aria-hidden=\"true\"><div class=\"stack collapsed\"></div></div><ol class=\"key\"><li><b>Top:</b> merged view</li><li><b>Middle:</b> scratch layer</li><li><b>Bottom:</b> read-only base layer</li></ol><figcaption>How a union filesystem composes a container: a writable scratch layer sits over a read-only base layer, and a file is copied up only when it’s changed (<i></i>), or masked when it’s deleted.</figcaption></figure><div class=\"stats\"><div><b>30%</b><span>faster container boot</span></div></div><ul><li>Lets containers update with zero downtime.</li><li>A shared test interface runs the suite across NTFS, ReFS and CIMFS, tripling test coverage.</li><li>Co-inventor, US Patent 11,983,146 B2, Copy-on-write union filesystem (2024).</li></ul>", "work/security.md": "<h1>Kernel security fixes</h1><p class=\"sub\">Microsoft, Windows filter drivers</p><p class=\"lede\">Fixed kernel security vulnerabilities across several Windows filesystem filter drivers.</p><ul><li>Each fix was proven with a proof-of-concept reproduction, Driver Verifier and regression tests.</li></ul>", "work/ai-tooling.md": "<h1>AI tooling for the team</h1><p class=\"sub\">Microsoft, MCP servers</p><p class=\"lede\">Built custom MCP servers for AI-assisted kernel development and keep them in a shared team repository, so everyone works from the same tools.</p>", "path/2027-uw-meng.md": "<h1>M.Eng. in Computer Science, University of Washington</h1><p class=\"sub\">2027</p><ul><li>Expected June 2027.</li></ul>", "path/2026-microsoft-senior.md": "<h1>Senior Software Engineer, Microsoft</h1><p class=\"sub\">2026</p><p class=\"dim\">New in my late-2026 résumé.</p><ul><li>Built a Windows-kernel virtio-fs backend for WSL, using AI-assisted design, implementation and validation.</li><li>Continued UnionFS work on concurrency, compatibility and data integrity.</li><li>Fixed kernel security vulnerabilities in Windows filesystem filter drivers.</li><li>Built MCP servers for AI-assisted kernel development, shared across the team.</li><li>Received the organization’s Leadership Award for founding the Early in Profession committee.</li></ul>", "path/2023-microsoft-swe-ii.md": "<h1>Software Engineer II, Microsoft</h1><p class=\"sub\">2023</p><p class=\"dim\">From my 2024 and early-2026 résumés.</p><ul><li>Took UnionFS to a 30% container boot improvement with zero-downtime updates.</li><li>Tripled test coverage across NTFS, ReFS and CIMFS, and maintained the team’s development branch.</li><li>Led the intern program for 70 interns, chaired the Early in Career committee for 2,000 employees, and mentored an intern who later returned full-time.</li></ul>", "path/2021-microsoft-swe.md": "<h1>Software Engineer, Microsoft Filesystem Virtualization</h1><p class=\"sub\">2021</p><p class=\"dim\">Joined straight from Purdue.</p><ul><li>Started on UnionFS, a copy-on-write union filesystem for Windows containers.</li><li>Co-invented the design patented as US 11,983,146 B2 (filed May 2022, granted May 2024).</li></ul>", "path/2021-purdue-bs.md": "<h1>B.S. in Computer Science, Purdue University</h1><p class=\"sub\">2021</p><ul><li>Focused on systems software and computational science and engineering, with minors in math and history.</li><li>Coursework included operating systems, compilers, computer networks, advanced algorithms, numerical methods and software testing.</li><li>Dean’s List.</li></ul>", "path/2020-microsoft-intern.md": "<h1>Intern, Microsoft</h1><p class=\"sub\">2020</p><ul><li>Built garbage collection for the Composite Image (CIM) filesystem used by VMs, removing files orphaned by updates and reclaiming up to 50% of image size.</li><li>Validated changes to CIM image creation with TAEF, Microsoft’s test framework.</li><li>Delivered the project to its milestones while working fully remote.</li></ul>", "path/2019-collins-aerospace.md": "<h1>Intern, Collins Aerospace</h1><p class=\"sub\">2019</p><ul><li>Reviewed software and system requirements for a primary flight control computer, and ran Run For Score tests to verify them against DO-178B.</li><li>Tested and documented Simulink models for structural coverage, tracking down failures ahead of deadline.</li><li>Wrote tools that compare Bugfinder reports, Simulink models and generated code, and that flag export-restricted data in shared resources.</li></ul>", "path/2019-purdue-ta.md": "<h1>Teaching assistant, Purdue</h1><p class=\"sub\">2019</p><ul><li>Taught Systems Programming labs (2019–2021) and assisted in Computer Architecture (fall 2019).</li><li>Coached students through C/C++ and systems concepts, helping them debug their own code instead of handing out answers.</li></ul>", "path/2018-qualcomm.md": "<h1>Intern, Qualcomm</h1><p class=\"sub\">2018</p><ul><li>Added dynamic SIM profile creation and viewing to the backend of the Subscription Management Data Preparation Server.</li><li>Wrote parsers to translate profile data between JSON, XML and ASN.1.</li><li>Paired with another intern, sharing regular status updates to keep the team’s priorities on track.</li></ul>", "path/2018-purdue-orbital.md": "<h1>Purdue Orbital, communications design lead</h1><p class=\"sub\">2018</p><ul><li>Worked on a long-term student mission to put a satellite in low Earth orbit by launching rockets from a floating platform.</li><li>Led a team of six designing and prototyping the ground station to meet the mission’s system and safety requirements.</li><li>Built the control GUI and a secure, fault-tolerant radio protocol linking the flight computer, launch structure and rocket.</li><li>Acted as liaison to the other subteams, managing shared requirements so each module integrated cleanly.</li></ul>", "people/leadership.md": "<h1>Leadership and mentoring</h1><h2>Early in Profession committee</h2><p>Founded a committee that represents 2,000 early-career employees to org leadership. It runs technical, career and networking programs, and earned an organization Leadership Award.</p><h2>Intern program lead</h2><p>Coordinated support for managers and 70 interns, and ran the technical and social events.</p><h2>Mentoring</h2><p>Mentored an intern through kernel development, system design and customer work. They shipped an integrated project in 12 weeks and came back full-time.</p><img src=\"images/clippy.jpg\" alt=\"Jay on stage next to someone in a Clippy costume at a Microsoft event\">", "off-the-clock.md": "<h1>Off the clock</h1><p class=\"lede\">Private pilot since May 2026. Volunteer at the Seattle Humane Society.</p><img src=\"images/cockpit.jpg\" alt=\"Jay flying a small plane past downtown Seattle\">", "contact.md": "<h1>Contact</h1><img class=\"portrait\" src=\"images/portrait.jpg\" alt=\"Jay Rixie\"><p class=\"lede\"><a href=\"mailto:jayrixie@gmail.com\">jayrixie@gmail.com</a></p><p><a href=\"https://www.linkedin.com/in/jrixie/\">LinkedIn</a> &nbsp; <a href=\"https://github.com/jrixie\">GitHub</a></p><p class=\"dim\">Seattle, WA</p>"};
+const FILES={"README.md": "<div class=\"split readme\"><div class=\"txt\"><h1>Jay Rixie</h1><p class=\"sub\">Operating Systems Engineer</p><p class=\"lede\">I build filesystem virtualization drivers that support Windows Client, Server and WSL.</p><p>Senior Software Engineer on Microsoft’s Filesystem Virtualization team in Seattle, working on minifilters and the parts of the I/O path where speed and correctness both matter.</p><p class=\"dim\">C/C++, Python, PowerShell, Java and SQL. Most days: the Windows kernel, driver development, concurrency and kernel debugging.</p><p><a class=\"btn\" href=\"https://www.linkedin.com/in/jrixie/\">See my LinkedIn</a> <a class=\"btn ghost\" href=\"mailto:jayrixie@gmail.com\">Email me</a></p><p class=\"dim\">jayrixie@gmail.com</p></div><div class=\"gfx\"><img class=\"banner\" src=\"images/kyoto.jpg\" width=\"1600\" height=\"900\" alt=\"Jay smiling in a Japanese garden in autumn, with red maples and a still pond behind him\"></div></div>", "work/virtio-fs.md": "<h1>virtio-fs for WSL</h1><p class=\"sub\">Microsoft, Windows kernel</p><div class=\"split\"><div class=\"txt\"><p class=\"lede\">A Windows-kernel virtio-fs backend integrated with the Windows Subsystem for Linux, giving Linux guests fast access to Windows files and supporting agentic workloads.</p><ul><li>Built with AI-assisted workflows for design, implementation and validation.</li></ul></div><div class=\"gfx\"><figure class=\"vfs-fig\"><div class=\"vfs\" aria-hidden=\"true\"></div><ol class=\"key\"><li><b>Cyan:</b> request</li><li><b>Amber:</b> reply</li><li><b>Dashed:</b> old user-mode path, no longer used</li></ol><figcaption>A Linux program’s request goes down through the VFS and FUSE into the virtqueue. The virtio-fs backend now consumes the queue inside the Windows kernel. The old route, through a Windows user-mode service and back down into the kernel, is no longer used.</figcaption></figure></div></div>", "work/unionfs.md": "<h1>UnionFS</h1><p class=\"sub\">Microsoft, filesystem minifilter</p><div class=\"split\"><div class=\"txt\"><p class=\"lede\">A layered, copy-on-write filesystem minifilter for Windows containers.</p><div class=\"stats\"><div><b>30%</b><span>faster container boot</span></div></div><ul><li>Lets containers update with zero downtime.</li><li>A shared test interface runs the suite across NTFS, ReFS and CIMFS, tripling test coverage.</li><li>Co-inventor, US Patent 11,983,146 B2, Copy-on-write union filesystem (2024).</li></ul></div><div class=\"gfx\"><figure class=\"stack-fig\"><div class=\"stage\" tabindex=\"0\" role=\"img\" aria-label=\"Three filesystem layers: a merged view on top, a scratch layer in the middle and a read-only base layer at the bottom\"><div class=\"stack\"></div></div><p class=\"hint\"></p><ol class=\"key\"><li><b>Top:</b> merged view</li><li><b>Middle:</b> scratch layer</li><li><b>Bottom:</b> read-only base layer</li></ol><figcaption>How a union filesystem composes a container: a writable scratch layer sits over a read-only base layer, and a file is copied up only when it’s changed (<i></i>), or masked when it’s deleted.</figcaption></figure></div></div>", "work/security.md": "<h1>Kernel security fixes</h1><p class=\"sub\">Microsoft, Windows filter drivers</p><p class=\"lede\">Fixed kernel security vulnerabilities across several Windows filesystem filter drivers.</p><ul><li>Each fix was proven with a proof-of-concept reproduction, Driver Verifier and regression tests.</li></ul>", "work/ai-tooling.md": "<h1>AI tooling for the team</h1><p class=\"sub\">Microsoft, MCP servers</p><p class=\"lede\">Built custom MCP servers for AI-assisted kernel development and keep them in a shared team repository, so everyone works from the same tools.</p>", "path/2027-uw-meng.md": "<h1>M.Eng. in Computer Science, University of Washington</h1><p class=\"sub\">2027</p><ul><li>Expected June 2027.</li></ul>", "path/2026-microsoft-senior.md": "<h1>Senior Software Engineer, Microsoft</h1><p class=\"sub\">2026</p><p class=\"dim\">New in my late-2026 résumé.</p><ul><li>Built a Windows-kernel virtio-fs backend for WSL, using AI-assisted design, implementation and validation.</li><li>Continued UnionFS work on concurrency, compatibility and data integrity.</li><li>Fixed kernel security vulnerabilities in Windows filesystem filter drivers.</li><li>Built MCP servers for AI-assisted kernel development, shared across the team.</li><li>Received the organization’s Leadership Award for founding the Early in Profession committee.</li></ul>", "path/2023-microsoft-swe-ii.md": "<h1>Software Engineer II, Microsoft</h1><p class=\"sub\">2023</p><p class=\"dim\">From my 2024 and early-2026 résumés.</p><ul><li>Took UnionFS to a 30% container boot improvement with zero-downtime updates.</li><li>Tripled test coverage across NTFS, ReFS and CIMFS, and maintained the team’s development branch.</li><li>Led the intern program for 70 interns, chaired the Early in Career committee for 2,000 employees, and mentored an intern who later returned full-time.</li></ul>", "path/2021-microsoft-swe.md": "<h1>Software Engineer, Microsoft Filesystem Virtualization</h1><p class=\"sub\">2021</p><p class=\"dim\">Joined straight from Purdue.</p><ul><li>Started on UnionFS, a copy-on-write union filesystem for Windows containers.</li><li>Co-invented the design patented as US 11,983,146 B2 (filed May 2022, granted May 2024).</li></ul>", "path/2021-purdue-bs.md": "<h1>B.S. in Computer Science, Purdue University</h1><p class=\"sub\">2021</p><ul><li>Focused on systems software and computational science and engineering, with minors in math and history.</li><li>Coursework included operating systems, compilers, computer networks, advanced algorithms, numerical methods and software testing.</li><li>Dean’s List.</li></ul>", "path/2020-microsoft-intern.md": "<h1>Intern, Microsoft</h1><p class=\"sub\">2020</p><ul><li>Built garbage collection for the Composite Image (CIM) filesystem used by VMs, removing files orphaned by updates and reclaiming up to 50% of image size.</li><li>Validated changes to CIM image creation with TAEF, Microsoft’s test framework.</li><li>Delivered the project to its milestones while working fully remote.</li></ul>", "path/2019-collins-aerospace.md": "<h1>Intern, Collins Aerospace</h1><p class=\"sub\">2019</p><ul><li>Reviewed software and system requirements for a primary flight control computer, and ran Run For Score tests to verify them against DO-178B.</li><li>Tested and documented Simulink models for structural coverage, tracking down failures ahead of deadline.</li><li>Wrote tools that compare Bugfinder reports, Simulink models and generated code, and that flag export-restricted data in shared resources.</li></ul>", "path/2019-purdue-ta.md": "<h1>Teaching assistant, Purdue</h1><p class=\"sub\">2019</p><ul><li>Taught Systems Programming labs (2019–2021) and assisted in Computer Architecture (fall 2019).</li><li>Coached students through C/C++ and systems concepts, helping them debug their own code instead of handing out answers.</li></ul>", "path/2018-qualcomm.md": "<h1>Intern, Qualcomm</h1><p class=\"sub\">2018</p><ul><li>Added dynamic SIM profile creation and viewing to the backend of the Subscription Management Data Preparation Server.</li><li>Wrote parsers to translate profile data between JSON, XML and ASN.1.</li><li>Paired with another intern, sharing regular status updates to keep the team’s priorities on track.</li></ul>", "path/2018-purdue-orbital.md": "<h1>Purdue Orbital, communications design lead</h1><p class=\"sub\">2018</p><ul><li>Worked on a long-term student mission to put a satellite in low Earth orbit by launching rockets from a floating platform.</li><li>Led a team of six designing and prototyping the ground station to meet the mission’s system and safety requirements.</li><li>Built the control GUI and a secure, fault-tolerant radio protocol linking the flight computer, launch structure and rocket.</li><li>Acted as liaison to the other subteams, managing shared requirements so each module integrated cleanly.</li></ul>", "people/leadership.md": "<h1>Leadership and mentoring</h1><div class=\"split\"><div class=\"txt\"><h2>Early in Profession committee</h2><p>Founded a committee that represents 2,000 early-career employees to org leadership. It runs technical, career and networking programs, and earned an organization Leadership Award.</p><h2>Intern program lead</h2><p>Coordinated support for managers and 70 interns, and ran the technical and social events.</p><h2>Mentoring</h2><p>Mentored an intern through kernel development, system design and customer work. They shipped an integrated project in 12 weeks and came back full-time.</p></div><div class=\"gfx\"><img src=\"images/clippy.jpg\" alt=\"Jay on stage next to someone in a Clippy costume at a Microsoft event\"></div></div>", "off-the-clock.md": "<h1>Off the clock</h1><div class=\"split\"><div class=\"txt\"><p class=\"lede\">Private pilot since May 2026, certified to fly single-engine airplanes.</p><p class=\"lede\">Volunteer at the Seattle Humane Society since June 2026.</p></div><div class=\"gfx\"><img src=\"images/cockpit.jpg\" alt=\"Jay flying a small plane past downtown Seattle\"></div></div>", "contact.md": "<h1>Contact</h1><div class=\"split\"><div class=\"txt\"><p class=\"lede\"><a href=\"mailto:jayrixie@gmail.com\">jayrixie@gmail.com</a></p><p><a href=\"https://www.linkedin.com/in/jrixie/\">LinkedIn</a> &nbsp; <a href=\"https://github.com/jrixie\">GitHub</a></p><p class=\"dim\">Seattle, WA</p></div><div class=\"gfx\"><img class=\"portrait\" src=\"images/portrait.jpg\" alt=\"Jay Rixie\"></div></div>"};
 const keys=Object.keys(FILES);
 const id=k=>k.replace(/\.md$/,'').replace(/\/$/,'').replace(/[^A-Za-z0-9]+/g,'-');
 const dirOf=k=>k.includes('/')?k.slice(0,k.indexOf('/')):null;
@@ -115,16 +153,83 @@ function buildStack(stack){
   const map={b:'on',c:'cow',w:'whiteout'};
   layers.forEach((L,i)=>{const el=document.createElement('div');el.className='layer '+L.cls;el.style.setProperty('--i',i);el.style.transitionDelay=((layers.length-1-i)*250)+'ms';
     for(const ch of L.cells){const t=document.createElement('div');t.className='tile '+(map[ch]||'');el.appendChild(t)}stack.appendChild(el)});
-  const start=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>stack.classList.remove('collapsed')));
-  if(!('IntersectionObserver' in window)){start();return}
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{threshold:.5});
-  io.observe(stack.parentElement);
+  const stage=stack.parentElement,hint=stage.parentElement.querySelector('.hint');
+  const touch=matchMedia('(hover: none)').matches;
+  if(hint)hint.textContent=touch?'Tap the diagram to pull the layers apart.':'Hover over the diagram to pull the layers apart.';
+  let hover=false,settled=false,live=false;
+  const open=()=>stack.classList.remove('collapsed'),close=()=>stack.classList.add('collapsed');
+  function goLive(){if(live)return;live=true;stack.classList.add('live');stack.querySelectorAll('.layer').forEach((l,i,all)=>l.style.transitionDelay=((all.length-1-i)*90)+'ms')}
+  function settle(){setTimeout(()=>{settled=true;if(!hover)close();setTimeout(goLive,3000)},700)}
+  const enter=()=>{hover=true;goLive();open()},leave=()=>{hover=false;if(settled)close()};
+  stage.addEventListener('mouseenter',enter);stage.addEventListener('mouseleave',leave);
+  stage.addEventListener('focus',enter);stage.addEventListener('blur',leave);
+  stage.addEventListener('click',()=>{if(!touch)return;goLive();settled=true;stack.classList.toggle('collapsed')});
+  if(!('IntersectionObserver' in window)){settle();return}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();settle()}},{rootMargin:'-20% 0px -20% 0px',threshold:.6});
+  io.observe(stage);
+}
+
+function buildVirtio(host){
+  const NS='http://www.w3.org/2000/svg',W=540,H=500;
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);host.appendChild(svg);
+  const mk=(t,a,par)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(par||svg).appendChild(e);return e};
+  const defs=mk('defs',{});
+  [['vfsA','arrowhead'],['vfsAn','arrowhead now'],['vfsAo','arrowhead old']].forEach(([id,c])=>{const m=mk('marker',{id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto'},defs);mk('path',{d:'M0 0 L10 5 L0 10 z',class:c},m)});
+  const gBands=mk('g',{}),gPath=mk('g',{}),gPk=mk('g',{}),gBox=mk('g',{});
+  const txt=(x,y,c,t,anc,par)=>{const e=mk('text',{x,y,class:c},par||gBox);if(anc)e.setAttribute('text-anchor',anc);e.textContent=t;return e};
+  const box=(x,y,w,h,l1,l2,cls)=>{const r=mk('rect',{x,y,width:w,height:h,rx:6,class:'box flash '+(cls||'')},gBox);const a=txt(x+w/2,y+(l2?h/2-3:h/2+5),'lbl',l1,'middle');if(l2)txt(x+w/2,y+h/2+14,'sm',l2,'middle');return r};
+  // Linux side
+  txt(20,26,'hd','Linux guest (WSL)');
+  const app=box(20,40,160,50,'Linux program','reads /mnt/c/…');
+  const vfs=box(20,116,160,44,'VFS');
+  const fuse=box(20,186,160,50,'FUSE','virtio-fs driver');
+  // VM boundary and shared virtqueue
+  mk('line',{x1:260,x2:260,y1:38,y2:470,class:'bound'},gBands);txt(260,488,'sm','VM boundary','middle',gBands);
+  const slots=[];for(let i=0;i<5;i++)slots.push(mk('rect',{x:198+i*26,y:300,width:20,height:20,rx:3,class:'slot'},gBox));
+  txt(260,340,'sm','virtqueue','middle');txt(260,355,'sm','(shared memory)','middle');
+  // Windows side
+  txt(344,26,'hd','Windows host');
+  mk('rect',{x:340,y:38,width:190,height:112,rx:4,class:'band'},gBands);txt(350,54,'sm','user mode','',gBands);
+  mk('line',{x1:340,x2:530,y1:166,y2:166,class:'bound'},gBands);txt(530,160,'sm','user / kernel','end',gBands);
+  mk('rect',{x:340,y:180,width:190,height:312,rx:4,class:'band'},gBands);txt(350,196,'sm','kernel mode','',gBands);
+  box(352,66,166,54,'user-mode service','no longer on the path','old');
+  const ker=box(352,340,166,54,'virtio-fs backend','consumes the queue','km');
+  const vol=box(372,430,126,50,'Windows volume','NTFS or ReFS');
+  // paths
+  const line=(d,c,mid)=>mk('path',{d,class:'dpath '+c,'marker-end':'url(#'+mid+')'},gPath);
+  line('M100 90 V113','','vfsA');line('M100 160 V183','','vfsA');line('M100 236 V310 H195','','vfsA');
+  line('M310 298 V93 H349','old','vfsAo');line('M435 120 V337','old','vfsAo');
+  [[310,200],[435,166]].forEach(([x,y])=>{mk('path',{d:`M${x-6} ${y-6} L${x+6} ${y+6} M${x+6} ${y-6} L${x-6} ${y+6}`,class:'xmark'},gPath)});
+  line('M325 310 H395 V337','now','vfsAn');line('M435 394 V427','now','vfsAn');
+  // packets follow the current (kernel-mode) path only
+  const C={app:[100,65],vfs:[100,138],fuse:[100,211],corner:[100,310],k:[395,367],k2:[435,367],v:[435,455]};
+  const hit={app,vfs,fuse,k:ker,v:vol};
+  function route(i){const sl=[208+i*26,310];
+    const pts=[['app',...C.app],['vfs',...C.vfs],['fuse',...C.fuse],['',...C.corner],['q',...sl],['',395,310],['k',...C.k],['',...C.k2],['v',...C.v]];
+    const all=[...pts,['rep',...C.v],...pts.slice(0,-1).reverse()];const R=[];let prev=null;
+    for(const [tag,x,y] of all){const d=prev?Math.hypot(x-prev[0],y-prev[1]):0;const dw=['app','vfs','fuse','k'].includes(tag)?450:tag==='rep'?700:0;R.push({x,y,tag,travel:d/0.075,dw});prev=[x,y]}
+    return R}
+  let live=[],n=0,last=0,spawnAt=0,run=false,raf=0;
+  function spawn(){const i=n++%5,p=mk('rect',{width:12,height:12,rx:3,class:'pk req'},gPk);live.push({p,i,R:route(i),t:0,w:1,h:{}})}
+  function flash(r){r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),500)}
+  function frame(ts){if(!run)return;const dt=last?Math.min(ts-last,50):16;last=ts;
+    if(ts>spawnAt&&live.length<3){spawn();spawnAt=ts+3000}
+    live=live.filter(k=>{k.t+=dt;
+      while(k.w<k.R.length&&k.t>=k.R[k.w].travel+k.R[k.w].dw){const w=k.R[k.w];k.t-=w.travel+w.dw;if(w.tag==='q')slots[k.i].classList.toggle('on');if(w.tag==='rep')k.p.setAttribute('class','pk rep');k.w++}
+      if(k.w>=k.R.length){k.p.remove();slots[k.i].classList.remove('on');return false}
+      const a=k.R[k.w-1],b=k.R[k.w],f=b.travel?Math.min(k.t/b.travel,1):1;
+      if(f>=1&&hit[b.tag]&&!k.h[k.w]){k.h[k.w]=1;flash(hit[b.tag])}
+      k.p.setAttribute('x',a.x+(b.x-a.x)*f-6);k.p.setAttribute('y',a.y+(b.y-a.y)*f-6);return true});
+    raf=requestAnimationFrame(frame)}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const io=new IntersectionObserver(es=>{const vis=es.some(e=>e.isIntersecting);if(vis&&!run){run=true;last=0;raf=requestAnimationFrame(frame)}else if(!vis&&run){run=false;cancelAnimationFrame(raf)}},{threshold:.3});
+  io.observe(host);
 }
 function render(view){
   if(view.endsWith('/')){
     const d=view.slice(0,-1),list=keys.filter(k=>dirOf(k)===d);
     return '<h1>'+svg(dirIcon[d]||'folderOpen')+d+'/</h1><p class="sub">'+list.length+' file'+(list.length>1?'s':'')+'</p>'+
-      list.map(k=>'<section class="file" id="'+id(k)+'" data-k="'+k+'"><p class="fname">'+svg('file')+k.split('/').pop()+'</p>'+FILES[k].replace(/<h1>/g,'<h2 class="fh">').replace(/<\/h1>/g,'</h2>')+'</section>').join('');
+      '<div class="files">'+list.map(k=>'<section class="file'+(FILES[k].includes('class="split"')?'':' plain')+'" id="'+id(k)+'" data-k="'+k+'"><p class="fname">'+svg('file')+k.split('/').pop()+'</p>'+FILES[k].replace(/<h1>/g,'<h2 class="fh">').replace(/<\/h1>/g,'</h2>')+'</section>').join('')+'</div>';
   }
   return FILES[view];
 }
@@ -139,6 +244,7 @@ function go(k,user){
     doc.innerHTML=render(view)+'<div class="nav">'+(prev?'<button data-k="'+prev+'">← '+prev+'</button>':'<span></span>')+(next?'<button data-k="'+next+'">'+next+' →</button>':'')+'</div>';
     doc.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.k,true));
     doc.querySelectorAll('.stack').forEach(buildStack);
+    doc.querySelectorAll('.vfs').forEach(buildVirtio);
     doc.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');const n=h.startsWith('mailto:')?'mail':/\.pdf$/.test(h)?'down':/^https?:/.test(h)?'ext':null;if(!n)return;if(a.classList.contains('btn'))a.insertAdjacentHTML('afterbegin',svg(n));else a.insertAdjacentHTML('beforeend',svg(n))});
     if(spy)spy.disconnect();
     if(view.endsWith('/')){
